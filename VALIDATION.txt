@@ -1,0 +1,20 @@
+藝樹館空拍報價工作台 — GitHub 自動更新版
+檢核日期：2026-12-04（台灣）
+
+本次本機檢查：
+- npm test：74 項通過，0 失敗；包含幾何、費用取高、時間、GSD 與模擬 API。
+- npm run build：成功，產生靜態展示版 dist。
+- 建置資產使用相對路徑，可供 GitHub 專案子目錄使用。
+- 套件鎖定檔的下載來源均為 registry.npmjs.org。
+- GitHub Actions YAML 已解析，main 推送觸發、build → deploy 依賴與發布目錄已核對。
+- 展示版於瀏覽器確認：10 分鐘 × 300 元、2000 m² × 2 元，取 4000 元；服務視窗明確表示 AI 與 Google 高程未啟用。
+
+尚未完成的外部驗證：
+- 未在使用者的 GitHub 帳號建立或推送儲存庫。
+- 未執行使用者儲存庫上的 GitHub Actions，也尚未發布 GitHub Pages 網址。
+- 未在使用者 Windows 電腦安裝；已提供 Windows 用 npm.cmd 指令與啟動檔。
+- 未用真實付費 OpenAI／Google API 金鑰進行端到端測試。
+- 未以使用者實際 DJI 航線紀錄校準估時。
+
+交付原始碼 ZIP 不含 node_modules、dist、.git、.openai、真實 .env 或私人案件。
+首次執行需 npm.cmd ci 安裝套件。部署設定由使用者操作。

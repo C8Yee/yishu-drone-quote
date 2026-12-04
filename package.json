@@ -1,0 +1,30 @@
+{
+  "name": "yishu-drone-quote",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "藝樹館空拍報價工作台：KMZ、作業情境與有依據的報價",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "vite --mode demo",
+    "dev:local": "vite --mode development",
+    "build": "vite build --mode demo",
+    "build:local": "vite build --mode production",
+    "preview": "vite preview --mode demo --host 127.0.0.1",
+    "start": "node server/start.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@turf/turf": "7.5.1",
+    "@xmldom/xmldom": "0.9.12",
+    "fflate": "0.8.3",
+    "leaflet": "1.9.4",
+    "lucide-react": "1.86.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.1"
+  }
+}

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>藝樹館空拍報價工作台｜GitHub 自動更新指南</title>
+<style>
+:root{color-scheme:light;--ink:#21342d;--muted:#52645c;--green:#276846;--line:#d9e4dc;--paper:#fff;--soft:#edf5ef}*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Microsoft JhengHei","Noto Sans TC",sans-serif}main{max-width:920px;margin:0 auto;padding:36px 24px 64px}header{padding:28px 30px;background:#163f2d;color:white;border-radius:16px;margin-bottom:24px}header p{color:#deeee1;margin:10px 0 0}.eyebrow{font-size:13px;letter-spacing:.12em;color:#c8e2d1}h1{font-size:29px;line-height:1.4;margin:10px 0}h2{font-size:23px;margin:0 0 16px;line-height:1.5}h3{font-size:18px;margin:22px 0 8px}section{background:var(--paper);padding:26px 30px;margin:18px 0;border:1px solid var(--line);border-radius:12px}p{margin:10px 0}ol,ul{padding-left:25px;margin:10px 0}li{margin:7px 0}a{color:var(--green);text-underline-offset:3px}code{font-family:Consolas,"Cascadia Code",monospace;background:#edf1ed;border-radius:4px;padding:2px 5px;font-size:.92em}pre{background:#14261d;color:#f0f8f2;border-radius:9px;padding:18px 20px;overflow:auto;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}pre code{padding:0;background:none;color:inherit}.note{background:var(--soft);border-left:4px solid var(--green);padding:14px 17px;margin:16px 0}.warn{background:#fff6df;border-left-color:#b68424}.small{font-size:14px;color:var(--muted)}table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--soft)}.steps{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.steps span{background:#28563e;padding:5px 11px;border-radius:20px;font-size:14px}.url{overflow-wrap:anywhere}footer{font-size:13px;color:var(--muted);padding:14px 4px}@media(max-width:600px){main{padding:18px 12px 40px}header,section{padding:21px 18px}h1{font-size:25px}h2{font-size:21px}table{font-size:14px}th,td{padding:8px}}@media print{body{background:white;font-size:11pt}main{max-width:none;padding:0}header{background:white;color:#163f2d;border:1px solid #bbb}header p,.eyebrow{color:#52645c}.steps span{background:#edf5ef;color:#21342d}section{break-inside:avoid;border-radius:0}pre{background:#f2f2f2;color:#111;border:1px solid #ddd}a{color:#17442d}footer{margin-top:10px}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="eyebrow">藝樹館 · 第一次上線與日後更新</div>
+<h1>用 VS Code 修改，<br>推送 GitHub 後自動更新網站</h1>
+<p>本指南使用新的 <strong>yishu-drone-quote</strong> 儲存庫與 GitHub Actions。既有的 <strong>fatzhuzhu.app.download</strong> 下載網站可繼續保留，不需要購買網域。</p>
+<div class="steps"><span>1　本機確認</span><span>2　推送程式碼</span><span>3　Actions 建置</span><span>4　Pages 更新</span></div>
+</header>
+<div class="note"><strong>目前是尚待你設定的原始碼套件。</strong>本指南沒有代你建立 GitHub 儲存庫或完成上線。下面的儲存庫與網站網址都是<strong>預期範例，尚未驗證已上線</strong>；完成後以 GitHub 顯示的實際網址為準。</div>
+
+<section id="prepare"><h2>1. 準備工具，開啟正確資料夾</h2>
+<ol>
+<li>安裝 <a href="https://code.visualstudio.com/download">VS Code</a>、<a href="https://git-scm.com/downloads/win">Git for Windows</a>，以及 <a href="https://nodejs.org/en/download">Node.js 24</a>。安裝後重新開啟 VS Code。</li>
+<li>將原始碼 ZIP <strong>完整解壓縮</strong>到你的電腦，例如文件中的專案資料夾；不要直接在 ZIP 裡開檔案。</li>
+<li>在 VS Code 選「檔案 → 開啟資料夾」，選擇<strong>直接包含 <code>package.json</code> 的那一層</strong>。左側應可看到 <code>src</code>、<code>public</code>、<code>package-lock.json</code> 與 <code>.github</code>。</li>
+<li>選「終端機 → 新增終端機」。以下命令以 Windows 為例，一行一行貼上後按 Enter。</li>
+</ol>
+<pre><code>node --version
+git --version</code></pre>
+<p>前者應顯示 <code>v24...</code>，後者應顯示 Git 版本。若顯示找不到指令，請看第 8 節。</p>
+</section>
+
+<section id="local"><h2>2. 先在電腦上確認能開啟</h2>
+<pre><code>npm.cmd ci
+npm.cmd run dev</code></pre>
+<p>第一行安裝套件，完成後再執行第二行。瀏覽器開啟終端機顯示的網址，預設為 <a href="http://127.0.0.1:5173">http://127.0.0.1:5173</a>；若顯示連接埠被占用，請先停止先前執行中的開發伺服器，再重新執行。</p>
+<ul>
+<li>第一次安裝後，日後通常只需要 <code>npm.cmd run dev</code>。</li>
+<li>保留這個終端機，網站才會持續在本機運作。要執行下面的 Git 命令，可按終端機的「＋」另開一個；按 <code>Ctrl+C</code> 可停止開發伺服器。</li>
+<li>macOS／Linux 使用者將 <code>npm.cmd</code> 改成 <code>npm</code>；其他 Git 命令相同。</li>
+</ul>
+<div class="note">這裡啟動的是與 Pages 相同的<strong>靜態展示模式</strong>。本機網址只供本機測試，還不是可分享的線上網址。</div>
+</section>
+
+<section id="repo"><h2>3. 在 GitHub 建立新的空白儲存庫</h2>
+<ol>
+<li>登入 GitHub 帳號 <strong>c8yee</strong>，開啟 <a href="https://github.com/new">建立儲存庫頁面</a>。</li>
+<li>Owner 選 <strong>c8yee</strong>；Repository name 填 <code>yishu-drone-quote</code>。</li>
+<li>本流程使用 <strong>Public</strong>。<strong>不要勾選新增 README、.gitignore 或 license</strong>，因為套件已包含所需檔案。</li>
+<li>按 <strong>Create repository</strong>，保留建立後的頁面。</li>
+</ol>
+<div class="note warn"><strong>Public 代表原始碼公開。</strong>寫在程式裡的預設費率、演算法與提交紀錄也會公開。請不要把真實客戶資料、實際案件 JSON 或 API 金鑰放進要提交的檔案。不要在原有的 <code>fatzhuzhu.app.download</code> 儲存庫執行本次設定。</div>
+<p class="small url">預期儲存庫網址（待你建立，未驗證已存在）：<br><code>https://github.com/c8yee/yishu-drone-quote</code></p>
+</section>
+
+<section id="first-push"><h2>4. 第一次把完整原始碼推送上去</h2>
+<p>回到 VS Code，在專案根目錄的新終端機執行：</p>
+<pre><code>git init
+git add .
+git status</code></pre>
+<p><strong>先看 <code>git status</code> 列出的檔案</strong>：應包含 <code>src</code>、<code>public</code>、<code>package.json</code>、<code>package-lock.json</code> 和 <code>.github/workflows/deploy.yml</code>；不應包含真正的 <code>.env</code>、<code>node_modules</code> 或客戶案件。確認後再執行：</p>
+<pre><code>git commit -m "Initial quotation website"
+git branch -M main
+git remote add origin https://github.com/c8yee/yishu-drone-quote.git
+git push -u origin main</code></pre>
+<p>以上遠端網址指向第 3 步預計建立的新儲存庫。若 <code>git commit</code> 顯示尚未設定姓名／信箱，或推送要求登入，請依第 8 節處理後重試失敗的指令。</p>
+<div class="note">原始碼套件已附 <code>.github/workflows/deploy.yml</code>。它會使用 Node.js 24，自動安裝套件、執行測試、建置，再部署網站；你不用另外建立 workflow，也不用手動上傳 <code>dist</code>。</div>
+</section>
+
+<section id="pages"><h2>5. 開啟 GitHub Pages 自動部署</h2>
+<ol>
+<li>在新的 <strong>yishu-drone-quote</strong> 儲存庫，依序選 <strong>Settings → Pages</strong>。</li>
+<li>在 <strong>Build and deployment → Source</strong> 選擇 <strong>GitHub Actions</strong>。本流程不要選 Deploy from a branch。</li>
+<li>到上方 <strong>Actions</strong> 分頁，左側選 <strong>Deploy quotation site</strong>。</li>
+<li>如果第一次 push 發生在 Pages 設定之前，部署可能先失敗。設定完成後按 <strong>Run workflow → Branch: main → Run workflow</strong>，重新執行即可。</li>
+<li>等待 <strong>build</strong> 與 <strong>deploy</strong> 都成功，再到 <strong>Settings → Pages</strong> 或成功部署紀錄開啟網站。</li>
+</ol>
+<p class="url"><strong>預期網站網址範例，尚未驗證上線：</strong><br><code>https://c8yee.github.io/yishu-drone-quote/</code></p>
+<p>使用 GitHub 提供的網址即可，<strong>Custom domain 保持空白</strong>。第一次發布可能需要幾分鐘；請先看 Actions 是否成功，不要只靠重新整理判斷。</p>
+</section>
+
+<section id="updates"><h2>6. 日後修改：儲存、本機看、提交、推送</h2>
+<ol>
+<li>在 VS Code 修改程式並儲存。介面通常在 <code>src/App.jsx</code>；樣式在 <code>src/App.css</code>／<code>src/index.css</code>；計算規則在 <code>src/lib/estimation.mjs</code>。</li>
+<li>執行或保留 <code>npm.cmd run dev</code>，先在本機確認畫面及計算結果。</li>
+<li>在專案終端機執行下面的命令；先確認 status，再 commit：</li>
+</ol>
+<pre><code>git add .
+git status
+git commit -m "Update quotation tool"
+git push</code></pre>
+<p>可將 commit 引號內文字改為此次修改摘要。推送後，到 GitHub Actions 確認 <strong>Deploy quotation site</strong> 成功，再查看線上版本。</p>
+<div class="note"><strong>只按儲存不會更新網站。</strong>完成 <code>git push</code>，且 Actions 部署成功後，線上版本才會更新。網站中暫時修改的個人費率與案件，也不會自行寫回 GitHub 原始碼。</div>
+<p>若你也在 GitHub 網頁直接改過檔案，下次本機開始工作前先執行 <code>git pull --ff-only</code>。遇到衝突或推送拒絕，先處理版本差異；不要用強制推送覆蓋不確定的變更。</p>
+<p class="small"><strong>繼續與 AI 協作時：</strong>請提供你目前的檔案／專案 ZIP，或連接並指明可存取的 GitHub repo。AI 不會自動讀到你電腦上剛修改的程式；公開網站也不等於已連接你的本機工作目錄。</p>
+</section>
+
+<section id="demo"><h2>7. 開會示範與功能界線</h2>
+<p><strong>建議先示範一組容易核對的數字：</strong>載入內建約 2,000 m² 假想基地，將計價時間改為指定 <strong>10 分鐘</strong>，時間單價 <strong>300 元／分</strong>，面積單價 <strong>2 元／m²</strong>。</p>
+<table><thead><tr><th>計價項目</th><th>結果</th></tr></thead><tbody><tr><td>時間費</td><td>10 × 300 ＝ 3,000 元</td></tr><tr><td>面積費</td><td>2,000 × 2 ＝ 4,000 元</td></tr><tr><td>兩者取高</td><td><strong>4,000 元</strong>（未另外加入稅額或其他服務）</td></tr></tbody></table>
+<ul>
+<li><strong>KML／KMZ 在瀏覽器本地解析</strong>，本程式不會把 KMZ 原檔上傳；底圖與外部字型仍會使用網路服務。</li>
+<li>面積、格網、手動高度／高差、GSD 參考值、估時、費用比較、案件儲存及匯出可使用。GSD 不等於模型實測精度；估時尚未以你的 DJI 實飛紀錄校準。</li>
+<li><strong>案件依裝置、瀏覽器與網址分開保存</strong>，分享網址不會同步案件。換電腦、換網址、清除瀏覽器資料或開無痕視窗前，請先下載案件 <strong>JSON 備份</strong>，再到新位置匯入。</li>
+<li><strong>AI 分析與 Google 高程 API 尚未在靜態展示版啟用。</strong>Pages 不能執行本專案的 Node 後端。本機 API 選配為 <code>npm.cmd run dev:local</code>，另需設定；詳細操作請看專案中的 README 與 docs。</li>
+</ul>
+<p>不要將秘密 API 金鑰寫進前端或 <code>VITE_</code> 環境變數；建置後瀏覽器端內容可以被讀取。本次自動部署不需要你另外產生 Personal Access Token，也不需要放入 OpenAI／Google 金鑰。</p>
+<p class="small">本流程供開發與會議原型使用。GitHub Pages 對以商業交易或商用 SaaS 為主要目的的網站有使用限制；日後正式營運時，應選擇允許該用途、並支援所需後端的託管平台。原始碼仍可保留在 GitHub。</p>
+</section>
+
+<section id="troubleshooting"><h2>8. 常見問題</h2>
+<h3>「git 不是內部或外部命令」／找不到 Git</h3>
+<p>安裝 Git for Windows，關閉所有 VS Code 視窗後重新開啟專案，再試 <code>git --version</code>。Node／npm 找不到時也先檢查安裝並重開終端機。Windows 使用本指南的 <code>npm.cmd</code> 可避免 PowerShell 對 <code>npm.ps1</code> 的執行原則問題。</p>
+<h3>commit 顯示「Please tell me who you are」</h3>
+<p>在本專案設定提交身分。<strong>先把引號內中文替換為你自己的資料，不要照原樣提交：</strong></p>
+<pre><code>git config --local user.name "你的提交顯示名稱"
+git config --local user.email "你的提交信箱"</code></pre>
+<p>信箱可使用你自己的已驗證信箱，或 GitHub <strong>Settings → Emails</strong> 實際提供給你的 <code>noreply</code> 地址；不要猜地址。這是提交作者資訊，不是登入密碼。設定後重試原本的 <code>git commit</code>。</p>
+<h3>push 要求登入，或出現 Authentication failed</h3>
+<p>Git for Windows 的 Git Credential Manager 通常可透過瀏覽器完成 GitHub 登入；若出現登入視窗，使用能寫入該儲存庫的 <strong>c8yee</strong> 帳號並依畫面完成驗證。若失敗，確認遠端網址、登入帳號與 repo 權限，再參考下方 GitHub 官方登入說明。</p>
+<p><strong>不要把 token 或密碼貼到對話、程式碼、remote 網址或截圖中。</strong>若需協助，提供已遮蔽憑證的錯誤訊息即可。</p>
+<h3>remote origin already exists</h3>
+<p>表示遠端已設定，先執行 <code>git remote -v</code> 檢查。若已是本次新儲存庫，可略過 <code>git remote add origin</code>；若是其他儲存庫，先確認資料夾及目標，勿直接推送到舊網站。</p>
+<h3>Actions 紅燈，或網站仍是舊版</h3>
+<p>先查看失敗的是 build 還是 deploy。第一次 deploy 失敗可先確認 Pages Source 已設為 GitHub Actions，再手動 Run workflow；build 的測試或程式錯誤則需先修正。部署已成功但畫面舊，可用 <code>Ctrl+F5</code> 重新載入。<code>nothing to commit</code> 則表示沒有新的已儲存變更，不一定是錯誤。</p>
+</section>
+
+<section id="sources"><h2>官方參考</h2>
+<ul>
+<li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub：設定 Pages 發布來源</a></li>
+<li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">GitHub：建立 Pages 網站與發布時間</a></li>
+<li><a href="https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git">GitHub：Git Credential Manager 與登入憑證</a></li>
+<li><a href="https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup">Git：首次設定提交者身分</a></li>
+<li><a href="https://vite.dev/guide/static-deploy.html#github-pages">Vite：部署至 GitHub Pages</a></li>
+<li><a href="https://vite.dev/guide/env-and-mode.html#env-variables">Vite：前端環境變數與秘密金鑰</a></li>
+<li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">GitHub：Pages 使用限制</a></li>
+</ul>
+</section>
+<footer>適用套件：藝樹館空拍報價工作台 GitHub 自動更新版 · 指南日期：2026-12-04。此 HTML 不需安裝套件即可雙擊閱讀；專案本身請依步驟在 VS Code 執行。</footer>
+</main></body></html>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>約 2,000 m² 假想基地示範</name>
+    <description>用於測試藝樹館空拍報價工具的假想範圍。約 40 公尺 × 50 公尺，非實際案場、非實際委託範圍，也不是可直接執行的飛行任務。</description>
+    <Style id="example-style">
+      <LineStyle><color>ff4c8a10</color><width>3</width></LineStyle>
+      <PolyStyle><color>554c8a10</color></PolyStyle>
+    </Style>
+    <Placemark id="example-2000">
+      <name>約 2,000 m² 示意基地（非真實案件）</name>
+      <description>與工具內建示範相同的假想矩形。此檔只含範圍，不含實測地形、障礙物或飛行高度。</description>
+      <styleUrl>#example-style</styleUrl>
+      <Polygon>
+        <altitudeMode>clampToGround</altitudeMode>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>
+          120.529803251617,23.909775169909,0
+          120.530196748383,23.909775169909,0
+          120.530196748383,23.910224830091,0
+          120.529803251617,23.910224830091,0
+          120.529803251617,23.909775169909,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+  </Document>
+</kml>
